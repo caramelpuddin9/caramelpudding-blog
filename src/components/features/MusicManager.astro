@@ -147,7 +147,11 @@ const managerConfigStr = JSON.stringify({
 
                 var res = await fetch(fetchUrl);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
-                var data = await res.json();
+                var text = await res.text();
+                // 部分 Meting 实例会在 JSON 前输出 PHP 警告等杂讯，截取到 JSON 起始位置再解析
+                var jsonStart = text.search(/[\[{]/);
+                if (jsonStart < 0) throw new Error('Invalid Meting response');
+                var data = JSON.parse(text.slice(jsonStart));
 
                 if (Array.isArray(data) && data.length > 0) {
                     state.playlist = data.map(function (item) {
