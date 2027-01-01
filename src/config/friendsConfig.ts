@@ -30,7 +30,7 @@ export const friendsConfig: FriendLink[] = [
 	{
 		title: "Ames - 个人博客",
 		imgurl: "https://ames-blog.cloud.run/favicon.svg",
-		desc: "吴远至（Ames）的嵌入式、机器人与智能硬件工程档案。",
+		desc: "聚焦嵌入式系统、机器人与智能硬件工程实践的个人博客。",
 		siteurl: "https://ames-blog.cloud.run",
 		tags: ["博客", "嵌入式"],
 		weight: 9,
